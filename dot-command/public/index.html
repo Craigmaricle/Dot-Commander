@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Dot Command</title>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== MENU SCREEN ===== -->
+<section id="screen-menu" class="screen active">
+  <div class="menu-card">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>DOT COMMAND</h1>
+    </div>
+    <p class="tagline">Minimalist real-time strategy. Capture cities. Outmaneuver rivals. Every dot counts.</p>
+
+    <label class="field">
+      <span>Commander name</span>
+      <input id="name-input" type="text" maxlength="16" placeholder="Your name" autocomplete="off" />
+    </label>
+
+    <div class="menu-actions">
+      <button id="btn-create" class="btn btn-primary">Create Room</button>
+      <div class="join-row">
+        <input id="code-input" type="text" maxlength="4" placeholder="CODE" autocomplete="off" />
+        <button id="btn-join" class="btn btn-secondary">Join</button>
+      </div>
+    </div>
+
+    <p id="menu-error" class="error-text" hidden></p>
+
+    <details class="how-to">
+      <summary>How to play</summary>
+      <ul>
+        <li>Cities produce +1 unit over time, up to a garrison of 5.</li>
+        <li>Stack more than 5 in one city and the excess starts to starve &mdash; keep armies moving.</li>
+        <li>Click one of your cities to select it, then click a target to send half your garrison.</li>
+        <li>Shift+click (or hold the "Send All" toggle on touch) to send everything.</li>
+        <li>Capture every rival's last city to win.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ===== LOBBY SCREEN ===== -->
+<section id="screen-lobby" class="screen">
+  <div class="menu-card">
+    <p class="eyebrow">Room code</p>
+    <div class="room-code" id="lobby-code">----</div>
+    <p class="tagline">Share this code so others can join.</p>
+
+    <ul id="lobby-players" class="player-list"></ul>
+
+    <button id="btn-start" class="btn btn-primary" disabled>Waiting for players&hellip;</button>
+    <button id="btn-leave-lobby" class="btn btn-ghost">Leave</button>
+    <p id="lobby-error" class="error-text" hidden></p>
+  </div>
+</section>
+
+<!-- ===== GAME SCREEN ===== -->
+<section id="screen-game" class="screen">
+  <div class="hud hud-top">
+    <div class="hud-left">
+      <span class="brand-dot small"></span>
+      <span class="hud-title">DOT COMMAND</span>
+      <span class="hud-room" id="game-code"></span>
+    </div>
+    <div id="scoreboard" class="scoreboard"></div>
+    <label class="sendall-toggle">
+      <input type="checkbox" id="sendall-check" />
+      <span>Send all</span>
+    </label>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <p class="hint">Click a city to select &middot; click another to attack/reinforce &middot; shift+click to send everything</p>
+</section>
+
+<!-- ===== END OVERLAY ===== -->
+<div id="overlay-end" class="overlay" hidden>
+  <div class="menu-card end-card">
+    <p class="eyebrow" id="end-eyebrow">Match over</p>
+    <h2 id="end-title">&mdash;</h2>
+    <div id="end-standings" class="standings"></div>
+    <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+    <p id="end-wait" class="tagline" hidden>Waiting for the host to start a new match&hellip;</p>
+    <button id="btn-leave-end" class="btn btn-ghost">Leave</button>
+  </div>
+</div>
+
+<script src="client.js"></script>
+</body>
+</html>

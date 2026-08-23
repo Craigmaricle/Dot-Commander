@@ -1,0 +1,15 @@
+{
+  "name": "dot-command",
+  "version": "1.0.0",
+  "description": "Minimalist real-time strategy game with online multiplayer, inspired by War of Dots.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/unit.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}
